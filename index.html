@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF6F1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Meu Treino">
+<title>Meu Treino</title>
+<style>
+:root{--bg:#FBF6F1;--card:#fff;--ink:#2B2320;--mut:#76695F;--pri:#D2502F;--pri2:#FCE7E1;--ok:#2B9259;--ok2:#E3F4EA;--line:#EADFD7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:19px;line-height:1.4;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:disabled{opacity:.35;cursor:default}
+input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:110px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:16px 20px 12px;border-bottom:1px solid var(--line)}
+header small{display:block;color:var(--mut);font-size:15px}
+header b{font-size:22px}
+.sair{border:2px solid var(--line);border-radius:12px;padding:8px 16px;font-size:16px;font-weight:600;background:#fff}
+main{padding:20px 16px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav .nv{display:flex;max-width:560px;width:100%}
+nav button{flex:1;padding:10px 2px 12px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;font-weight:700;color:var(--mut)}
+nav button .ic{font-size:25px;line-height:1;filter:grayscale(1);opacity:.6}
+nav button.on{color:var(--pri)}
+nav button.on .ic{filter:none;opacity:1}
+h1{font-size:30px}
+h2{font-size:26px;margin-bottom:2px}
+.sub{color:var(--mut);font-size:17px}
+.lbl{font-weight:700;font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-top:18px}
+.card{background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--line);margin-bottom:14px}
+.vazio{text-align:center;margin-top:16px}
+.vazio .emo{font-size:44px;margin-bottom:6px}
+.vazio .sub{margin-top:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.chip{min-width:58px;height:54px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:20px;padding:0 14px}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.pt{font-size:15px;font-weight:800;color:var(--pri);text-transform:uppercase;letter-spacing:.05em}
+.pn{font-size:22px;font-weight:800;margin-top:2px}
+.prog{color:var(--mut);font-size:17px;margin-top:8px}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .3s}
+.okc{background:var(--ok2);border-color:var(--ok);font-size:18px}
+.dica{color:var(--mut);font-size:16px;margin:4px 4px 12px}
+.ex{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;transition:background .15s,border-color .15s}
+.ex .box{flex:none;width:42px;height:42px;border-radius:12px;border:3px solid #CDBFB5;display:grid;place-items:center;font-size:24px;font-weight:900;color:#fff;margin-top:1px}
+.ex.done{background:var(--ok2);border-color:var(--ok)}
+.ex.done .box{background:var(--ok);border-color:var(--ok)}
+.ex .nm{display:block;font-weight:700;font-size:19px}
+.ex .sr{display:block;color:var(--mut);font-size:17px;margin-top:4px}
+.tag{display:inline-block;background:var(--pri2);color:var(--pri);font-size:13px;font-weight:800;border-radius:8px;padding:3px 8px;margin-top:8px}
+.big{width:100%;min-height:62px;border-radius:16px;background:var(--pri);color:#fff;font-weight:800;font-size:20px;margin-top:8px;padding:0 16px}
+.big.sec{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.big.okb{background:var(--ok)}
+.link{display:block;width:100%;text-align:center;color:var(--pri);font-weight:700;font-size:16px;padding:16px 0 4px;text-decoration:underline}
+.stats{display:flex;gap:12px;margin-top:16px}
+.st{flex:1;text-align:center}
+.st b{display:block;font-size:34px;color:var(--ok);line-height:1.1}
+.st span{font-size:15px;color:var(--mut)}
+.mes{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:20px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .h{text-align:center;font-size:14px;color:var(--mut);font-weight:800}
+.cal button{aspect-ratio:1;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:17px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.cal button small{font-size:12px;font-weight:800}
+.cal button.tr{background:var(--ok);color:#fff;border-color:var(--ok)}
+.cal button.hj{outline:3px solid var(--pri);outline-offset:-3px}
+.cal button.sel{box-shadow:0 0 0 3px var(--ink)}
+.cal button.fut{opacity:.4}
+.okt{color:var(--ok);font-weight:800;margin-top:8px}
+label.f{display:block;margin-bottom:14px}
+label.f>span,.row label>span{display:block;font-weight:700;font-size:16px;margin-bottom:6px}
+.inp{width:100%;min-height:56px;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;outline:none}
+.inp:focus{border-color:var(--pri)}
+textarea.inp{resize:vertical;min-height:64px;line-height:1.3}
+.suf{position:relative}
+.suf em{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--mut);pointer-events:none}
+.pesos{list-style:none;margin-top:8px}
+.pesos li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pesos li span{flex:1;color:var(--mut)}
+.row2{display:flex;gap:10px;margin-top:10px}
+.mini{min-width:50px;height:50px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:20px;font-weight:700}
+.edx{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:#FFFCFA}
+.edh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.edh span{display:flex;gap:6px}
+.edx .row{display:flex;gap:10px;margin-top:10px}
+.edx .row label{flex:1}
+.semana{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-top:12px}
+.passo{display:flex;gap:14px;align-items:flex-start}
+.pnum{flex:none;font-size:30px;width:52px;height:52px;border-radius:14px;background:var(--pri2);display:grid;place-items:center}
+.passo p{margin-top:4px;font-size:17px}
+.login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:12px}
+.logo{font-size:64px;line-height:1}
+.pessoa{width:100%;max-width:340px;min-height:86px;border-radius:20px;background:#fff;border:2px solid var(--line);font-size:24px;font-weight:800;display:flex;align-items:center;gap:16px;padding:0 22px;margin-top:4px}
+.pessoa .av{font-size:42px}
+.dots{display:flex;gap:18px;margin:10px 0 2px}
+.dots i{width:22px;height:22px;border-radius:50%;border:3px solid var(--ink)}
+.dots i.f{background:var(--ink)}
+.erro{color:var(--pri);font-weight:800;min-height:26px}
+.pad{display:grid;grid-template-columns:repeat(3,86px);gap:12px}
+.pad button{height:74px;border-radius:18px;background:#fff;border:2px solid var(--line);font-size:30px;font-weight:800}
+.pad button.t{font-size:16px}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+#toast{position:fixed;left:50%;bottom:116px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:14px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;max-width:90%;text-align:center;z-index:20}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script>
+const K='meutreino_v1', KS='meutreino_sessao';
+const DIAS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const E=(nome,series,reps)=>({nome,series:String(series),reps:String(reps)});
+
+function treinoMae(){return{
+ A:{nome:'Pernas e glúteos',ex:[
+  E('Cadeira extensora (1ª série é de aquecimento)',4,'12'),
+  E('Hack squat',3,'15'),
+  E('Agachamento búlgaro + glúteo na máquina',3,'12/10'),
+  E('Cadeira abdutora (progressão de carga)',4,'12'),
+  E('Leg press 45° + afundo',3,'12/10'),
+  E('Elevação pélvica',3,'12'),
+  E('Cadeira adutora',4,'12')]},
+ B:{nome:'Costas, peito e braços',ex:[
+  E('Puxada alta com triângulo',4,'12'),
+  E('Supino inclinado + elevação lateral',4,'12/10'),
+  E('Remada articulada',3,'15'),
+  E('Crucifixo (voador) + elevação frontal com halter',4,'10/12'),
+  E('Remada baixa com barra U + rosca bíceps com halter',3,'12/10'),
+  E('Remada posterior com corda na polia',4,'12'),
+  E('Tríceps com corda na polia + rosca martelo com corda',4,'12/10')]},
+ C:{nome:'Posterior, panturrilha e abdômen',ex:[
+  E('Flexora em pé',3,'15'),
+  E('Mesa flexora',3,'10'),
+  E('Elevação de panturrilha em pé',4,'12'),
+  E('Cadeira flexora',3,'15'),
+  E('Panturrilha sentada',3,'15'),
+  E('Stiff com barra',3,'10'),
+  E('Agachamento sumô na máquina',4,'10'),
+  E('Abdominal supra solo',3,'10')]},
+ D:{nome:'Peito, costas e ombros',ex:[
+  E('Supino inclinado + elevação frontal com halter',4,'12'),
+  E('Puxada alta aberta',3,'15'),
+  E('Crucifixo inverso com halter',4,'12/10'),
+  E('Crucifixo (voador)',4,'12'),
+  E('Remada curvada supinada',3,'10'),
+  E('Rosca martelo na polia + elevação lateral com halter',4,'12'),
+  E('Bíceps alternado com halter + tríceps barra',3,'12/12')]},
+ E:{nome:'Glúteos e pernas',ex:[
+  E('Elevação pélvica na máquina',3,'12'),
+  E('Agachamento búlgaro',3,'12'),
+  E('Extensão de glúteo na máquina',4,'10'),
+  E('Cadeira extensora',4,'12'),
+  E('Leg press 45°',3,'15')]}
+}}
+function novoUsuario(nome,pin,programas,semana){return{pin,perfil:{nome,idade:'',altura:'',peso:''},programas,semana,logs:{},pesos:[]}}
+function padrao(){return{users:{
+ mae:novoUsuario('Mãe','1234',treinoMae(),{0:'',1:'A',2:'B',3:'C',4:'B',5:'D',6:'A'}),
+ pai:novoUsuario('Pai','0000',{},{0:'',1:'',2:'',3:'',4:'',5:'',6:''})}}}
+function load(){let d=null;try{d=JSON.parse(localStorage.getItem(K))}catch(e){}return(d&&d.users)?d:padrao()}
+
+let S=load();
+const ui={cur:null,tab:'hoje',progSel:null,mesOff:0,diaSel:null,loginUser:null,pin:'',erro:'',editProg:null,dia:null};
+try{const c=localStorage.getItem(KS);if(c&&S.users[c])ui.cur=c}catch(e){}
+
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Não consegui salvar neste navegador')}}
+function U(){return S.users[ui.cur]}
+function progsDe(u){return Object.keys(u.programas).sort()}
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function hojeK(){return ymd(new Date())}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtData(k){const[y,m,d]=k.split('-');return d+'/'+m+'/'+y}
+function serieTxt(e){const s=e.series?e.series+(e.series==='1'?' série':' séries'):'';const r=e.reps?e.reps.replace(/\s*\/\s*/g,' / ')+' repetições':'';return[s,r].filter(Boolean).join(' · ')}
+let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)}
+
+/* ---------- LOGIN ---------- */
+function avatar(id){return id==='mae'?'👩':'👨'}
+function vLogin(){
+ if(!ui.loginUser)return`<div class="login"><div class="logo">💪</div><h1>Meu Treino</h1><p class="sub">Quem vai entrar?</p>${Object.keys(S.users).map(id=>`<button class="pessoa" onclick="escolher('${id}')"><span class="av">${avatar(id)}</span>${esc(S.users[id].perfil.nome)}</button>`).join('')}</div>`;
+ const n=S.users[ui.loginUser].perfil.nome;
+ const dots=[0,1,2,3].map(i=>`<i class="${i<ui.pin.length?'f':''}"></i>`).join('');
+ return`<div class="login"><div class="logo">${avatar(ui.loginUser)}</div><h2>Olá, ${esc(n)}!</h2><p class="sub">Digite sua senha de 4 números</p><div class="dots ${ui.erro?'shake':''}">${dots}</div><div class="erro">${esc(ui.erro)}</div><div class="pad">${'123456789'.split('').map(k=>`<button onclick="dig('${k}')">${k}</button>`).join('')}<button class="t" onclick="voltarLogin()">Voltar</button><button onclick="dig('0')">0</button><button class="t" onclick="apagarDig()">⌫ Apagar</button></div></div>`;
+}
+function escolher(id){ui.loginUser=id;ui.pin='';ui.erro='';render()}
+function voltarLogin(){ui.loginUser=null;ui.pin='';ui.erro='';render()}
+function apagarDig(){ui.pin=ui.pin.slice(0,-1);ui.erro='';render()}
+function dig(k){
+ if(ui.pin.length>=4)return;ui.pin+=k;ui.erro='';
+ if(ui.pin.length===4){
+  if(ui.pin===S.users[ui.loginUser].pin){ui.cur=ui.loginUser;ui.loginUser=null;ui.pin='';ui.tab='hoje';ui.progSel=null;try{localStorage.setItem(KS,ui.cur)}catch(e){}}
+  else{ui.erro='Senha errada. Tente de novo.';ui.pin=''}
+ }
+ render();
+}
+function sair(){ui.cur=null;ui.editProg=null;ui.progSel=null;try{localStorage.removeItem(KS)}catch(e){}render()}
+
+/* ---------- TREINO DE HOJE ---------- */
+function progDeHoje(){const u=U(),log=u.logs[hojeK()];let p=log?log.prog:(ui.progSel!==null?ui.progSel:u.semana[new Date().getDay()]);if(p&&!u.programas[p])p='';return p||''}
+function vHoje(){
+ const u=U(),d=new Date(),log=u.logs[hojeK()],progs=progsDe(u);
+ let h=`<h2>${DIAS[d.getDay()]}</h2><p class="sub">${d.getDate()} de ${MESES[d.getMonth()].toLowerCase()} de ${d.getFullYear()}</p>`;
+ if(!progs.length)return h+`<div class="card vazio"><div class="emo">📋</div><b>Seu treino ainda não foi cadastrado.</b><p class="sub">Quando tiver a ficha, é só adicionar na aba Editar.</p><button class="big" onclick="irTab('editar')">Ir para Editar</button></div>`;
+ const p=progDeHoje();
+ h+=`<div class="lbl">Treino de hoje</div><div class="chips">${progs.map(k=>`<button class="chip ${k===p?'on':''}" onclick="trocarProg('${k}')">${k}</button>`).join('')}</div>`;
+ if(!p)return h+`<div class="card vazio"><div class="emo">😌</div><b>Hoje é dia de descanso.</b><p class="sub">Se quiser treinar mesmo assim, toque em uma letra acima.</p></div>`;
+ const prog=u.programas[p],feitos=(log&&log.prog===p)?log.feitos:[],n=prog.ex.length,pct=n?Math.round(feitos.length/n*100):0;
+ h+=`<div class="card"><div class="pt">Treino ${p}</div><div class="pn">${esc(prog.nome)}</div><div class="prog">${feitos.length} de ${n} exercícios feitos</div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+ h+=(log&&log.concluido)?`<div class="card okc">✅ <b>Treino de hoje registrado!</b> Parabéns 💪</div>`:`<p class="dica">👆 Toque no exercício quando terminar ele.</p>`;
+ h+=prog.ex.map((e,i)=>{const ok=feitos.includes(i);return`<button class="ex ${ok?'done':''}" onclick="toggleEx(${i})"><span class="box">${ok?'✓':''}</span><span><span class="nm">${i+1}. ${esc(e.nome)}</span><span class="sr">${esc(serieTxt(e))}</span>${e.nome.includes('+')?'<span class="tag">Combinado: um logo depois do outro</span>':''}</span></button>`}).join('');
+ if(!n)h+=`<div class="card">Este treino ainda não tem exercícios. Adicione na aba Editar.</div>`;
+ h+=(log&&log.concluido)?`<button class="big sec" onclick="desfazer()">Desfazer registro de hoje</button>`:`<button class="big okb" onclick="concluir()">✓ Terminei o treino</button>`;
+ return h;
+}
+function trocarProg(k){const u=U(),key=hojeK(),log=u.logs[key];if(log&&log.prog!==k){if(!confirm('Trocar o treino de hoje? O que você já marcou hoje será apagado.'))return;delete u.logs[key];save()}ui.progSel=k;render()}
+function toggleEx(i){
+ const u=U(),key=hojeK(),p=progDeHoje();if(!p)return;
+ let log=u.logs[key];if(!log||log.prog!==p)log=u.logs[key]={prog:p,feitos:[],concluido:false};
+ const j=log.feitos.indexOf(i);if(j>=0)log.feitos.splice(j,1);else log.feitos.push(i);
+ if(!log.concluido&&log.feitos.length===u.programas[p].ex.length){log.concluido=true;toast('Parabéns! Treino completo 💪')}
+ if(!log.concluido&&!log.feitos.length)delete u.logs[key];
+ save();render();
+}
+function concluir(){const u=U(),key=hojeK(),p=progDeHoje();if(!p)return;let log=u.logs[key];if(!log)log=u.logs[key]={prog:p,feitos:[],concluido:false};log.concluido=true;save();toast('Treino registrado! 💪');render();scrollTo(0,0)}
+function desfazer(){const u=U(),key=hojeK(),log=u.logs[key];if(!log)return;log.concluido=false;if(!log.feitos.length)delete u.logs[key];save();render()}
+
+/* ---------- HISTÓRICO ---------- */
+function vHist(){
+ const u=U(),now=new Date(),hk=hojeK(),b=new Date(now.getFullYear(),now.getMonth()+ui.mesOff,1),y=b.getFullYear(),m=b.getMonth();
+ let cnt=0,cells='';
+ for(let i=0;i<b.getDay();i++)cells+='<span></span>';
+ for(let d=1,dias=new Date(y,m+1,0).getDate();d<=dias;d++){
+  const k=ymd(new Date(y,m,d)),l=u.logs[k],tr=l&&l.concluido;if(tr)cnt++;
+  cells+=`<button class="${tr?'tr':''} ${k===hk?'hj':''} ${k===ui.diaSel?'sel':''} ${k>hk?'fut':''}" onclick="verDia('${k}')">${d}${tr?`<small>${esc(l.prog)}</small>`:''}</button>`;
+ }
+ const total=Object.values(u.logs).filter(l=>l.concluido).length;
+ let h=`<h2>Dias de treino</h2><p class="sub">Os dias verdes são os dias que você treinou.</p>
+ <div class="stats"><div class="card st"><b>${cnt}</b><span>treinos em ${MESES[m].toLowerCase()}</span></div><div class="card st"><b>${total}</b><span>treinos no total</span></div></div>
+ <div class="card"><div class="mes"><button class="mini" onclick="mudaMes(-1)" aria-label="Mês anterior">‹</button><b>${MESES[m]} ${y}</b><button class="mini" onclick="mudaMes(1)" aria-label="Próximo mês">›</button></div><div class="cal">${['D','S','T','Q','Q','S','S'].map(x=>`<span class="h">${x}</span>`).join('')}${cells}</div></div>`;
+ if(ui.diaSel)h+=detalheDia(ui.diaSel);
+ return h;
+}
+function mudaMes(n){ui.mesOff+=n;ui.diaSel=null;render()}
+function verDia(k){ui.diaSel=ui.diaSel===k?null:k;render();setTimeout(()=>{const el=document.getElementById('det');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})},50)}
+function detalheDia(k){
+ const u=U(),l=u.logs[k],hk=hojeK(),[y,m,d]=k.split('-').map(Number),dt=new Date(y,m-1,d);
+ let h=`<div class="card" id="det"><b>${DIAS[dt.getDay()]}, ${fmtData(k)}</b>`;
+ if(l&&l.concluido){const pr=u.programas[l.prog];h+=`<p class="okt">✅ Treinou o Treino ${esc(l.prog)}${pr?' – '+esc(pr.nome):''}</p>${pr&&l.feitos.length?`<p class="sub">${l.feitos.length} de ${pr.ex.length} exercícios marcados</p>`:''}<button class="big sec" onclick="removerDia('${k}')">Remover este dia</button>`}
+ else if(k>hk)h+=`<p class="sub" style="margin-top:6px">Esse dia ainda não chegou.</p>`;
+ else{const progs=progsDe(u);h+=`<p class="sub" style="margin-top:6px">Nenhum treino registrado neste dia.</p>${progs.length?`<p style="margin-top:12px">Esqueceu de marcar? Toque no treino que você fez:</p><div class="chips">${progs.map(p=>`<button class="chip" onclick="marcarDia('${k}','${p}')">${p}</button>`).join('')}</div>`:''}`}
+ return h+'</div>';
+}
+function marcarDia(k,p){U().logs[k]={prog:p,feitos:[],concluido:true};save();toast('Dia marcado ✓');render()}
+function removerDia(k){if(!confirm('Remover o treino deste dia?'))return;delete U().logs[k];save();render()}
+
+/* ---------- MEDIDAS ---------- */
+function vMedidas(){
+ const u=U(),p=u.perfil;
+ const campo=(id,lb,num,suf,ph)=>`<label class="f"><span>${lb}</span><div class="suf"><input class="inp" type="text" ${num?'inputmode="decimal"':''} value="${esc(p[id])}" placeholder="${ph}" onchange="setPerfil('${id}',this.value)">${suf?`<em>${suf}</em>`:''}</div></label>`;
+ let h=`<h2>Minhas medidas</h2><p class="sub">Preencha e tudo fica salvo sozinho.</p>
+ <div class="card" style="margin-top:16px">${campo('nome','Nome',0,'','Seu nome')}${campo('idade','Idade',1,'anos','Ex.: 52')}${campo('altura','Altura',1,'cm','Ex.: 160')}${campo('peso','Peso atual',1,'kg','Ex.: 68,5')}<button class="big" onclick="salvarPeso()">Guardar peso de hoje no histórico</button></div>`;
+ h+=`<div class="card"><b>Histórico de peso</b>${u.pesos.length?`<ul class="pesos">${u.pesos.map((x,i)=>({x,i})).reverse().map(({x,i})=>`<li><span>${fmtData(x.data)}</span><b>${esc(String(x.peso).replace('.',','))} kg</b><button class="mini" onclick="apagarPeso(${i})" aria-label="Apagar">🗑</button></li>`).join('')}</ul>`:'<p class="sub" style="margin-top:6px">Nenhum peso guardado ainda.</p>'}</div>`;
+ h+=`<div class="card"><b>Trocar senha</b><p class="sub">A senha tem 4 números.</p><div class="row2"><input class="inp" id="novaSenha" inputmode="numeric" maxlength="4" placeholder="Nova senha"><button class="big" style="margin:0;width:auto" onclick="trocarSenha()">Trocar</button></div></div>`;
+ return h;
+}
+function setPerfil(id,v){v=v.trim();if(id==='nome'&&!v){render();return}U().perfil[id]=v;save();toast('Salvo ✓');if(id==='nome')render()}
+function salvarPeso(){const u=U(),v=String(u.perfil.peso||'').replace(',','.');if(!v||isNaN(+v)){toast('Preencha o peso primeiro');return}const k=hojeK(),ex=u.pesos.find(x=>x.data===k);if(ex)ex.peso=v;else u.pesos.push({data:k,peso:v});save();toast('Peso guardado ✓');render()}
+function apagarPeso(i){if(!confirm('Apagar este peso?'))return;U().pesos.splice(i,1);save();render()}
+function trocarSenha(){const v=document.getElementById('novaSenha').value.trim();if(!/^\d{4}$/.test(v)){toast('A senha precisa ter 4 números');return}U().pin=v;save();toast('Senha trocada ✓');render()}
+
+/* ---------- EDITAR ---------- */
+function vEditar(){
+ const u=U(),progs=progsDe(u);
+ if(ui.editProg&&!u.programas[ui.editProg])ui.editProg=null;
+ if(!ui.editProg)ui.editProg=progs[0]||null;
+ let h=`<h2>Editar treino</h2><p class="sub">Corrija nomes, séries e repetições. Salva sozinho.</p><div class="lbl">Escolha o treino</div><div class="chips">${progs.map(k=>`<button class="chip ${k===ui.editProg?'on':''}" onclick="abrirEdit('${k}')">${k}</button>`).join('')}<button class="chip" onclick="novoProg()">+ Novo</button></div>`;
+ if(ui.editProg){
+  const k=ui.editProg,p=u.programas[k];
+  h+=`<div class="card"><label class="f"><span>Nome do Treino ${k}</span><input class="inp" value="${esc(p.nome)}" onchange="setProgNome('${k}',this.value)"></label>`;
+  h+=p.ex.map((e,i)=>`<div class="edx"><div class="edh"><b>Exercício ${i+1}</b><span><button class="mini" onclick="moverEx('${k}',${i},-1)" ${i===0?'disabled':''} aria-label="Subir">↑</button><button class="mini" onclick="moverEx('${k}',${i},1)" ${i===p.ex.length-1?'disabled':''} aria-label="Descer">↓</button><button class="mini" onclick="apagarEx('${k}',${i})" aria-label="Apagar">🗑</button></span></div><textarea class="inp" rows="2" onchange="setEx('${k}',${i},'nome',this.value)">${esc(e.nome)}</textarea><div class="row"><label><span>Séries</span><input class="inp" inputmode="numeric" value="${esc(e.series)}" onchange="setEx('${k}',${i},'series',this.value)"></label><label><span>Repetições</span><input class="inp" value="${esc(e.reps)}" onchange="setEx('${k}',${i},'reps',this.value)"></label></div></div>`).join('');
+  h+=`<button class="big sec" onclick="addEx('${k}')">+ Adicionar exercício</button><button class="link" onclick="apagarProg('${k}')">Apagar o Treino ${k}</button></div>`;
+ }
+ h+=`<div class="card"><b>Qual treino em cada dia</b><p class="sub">Escolha "Descanso" nos dias sem treino.</p><div class="semana">${[1,2,3,4,5,6,0].map(d=>`<label class="f"><span>${DIAS[d]}</span><select class="inp" onchange="setSemana(${d},this.value)"><option value="">Descanso</option>${progs.map(k=>`<option value="${k}" ${u.semana[d]===k?'selected':''}>Treino ${k}</option>`).join('')}</select></label>`).join('')}</div></div>`;
+ return h;
+}
+function abrirEdit(k){ui.editProg=k;render()}
+function limparHoje(k){const l=U().logs[hojeK()];if(l&&l.prog===k&&!l.concluido)l.feitos=[]}
+function setProgNome(k,v){U().programas[k].nome=v.trim()||('Treino '+k);save();toast('Salvo ✓')}
+function setEx(k,i,f,v){U().programas[k].ex[i][f]=v.trim();save();toast('Salvo ✓')}
+function moverEx(k,i,d){const a=U().programas[k].ex,j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];limparHoje(k);save();render()}
+function apagarEx(k,i){if(!confirm('Apagar este exercício?'))return;U().programas[k].ex.splice(i,1);limparHoje(k);save();render()}
+function addEx(k){U().programas[k].ex.push(E('Novo exercício',3,'12'));save();render();setTimeout(()=>{const t=document.querySelectorAll('.edx textarea');const l=t[t.length-1];if(l){l.scrollIntoView({block:'center'});l.focus();l.select()}},50)}
+function novoProg(){const u=U(),k='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').find(c=>!u.programas[c]);if(!k)return;u.programas[k]={nome:'Treino '+k,ex:[]};ui.editProg=k;save();render()}
+function apagarProg(k){if(!confirm('Apagar o Treino '+k+' inteiro?'))return;const u=U();delete u.programas[k];for(const d in u.semana)if(u.semana[d]===k)u.semana[d]='';ui.editProg=null;save();render()}
+function setSemana(d,v){U().semana[d]=v;ui.progSel=null;save();toast('Salvo ✓')}
+
+/* ---------- AJUDA ---------- */
+function vAjuda(){
+ const passos=[
+ ['🏋️','Treino do dia','Na aba <b>Treino</b> aparece o treino de hoje. Ele já vem escolhido pelo dia da semana.'],
+ ['👆','Marque cada exercício','Terminou um exercício? Toque nele. Ele fica verde com um ✓. Tocou errado? Toque de novo para desmarcar.'],
+ ['➕','Exercício combinado','Quando o nome tem um <b>+</b>, faça um exercício e logo depois o outro. "12 / 10" quer dizer 12 repetições no primeiro e 10 no segundo.'],
+ ['✅','Terminei o treino','No fim, toque no botão verde <b>Terminei o treino</b>. Pronto: o dia fica registrado.'],
+ ['🔤','Fazer outro treino','Quer fazer um treino diferente hoje? Toque em outra letra (A, B, C...) em cima da lista.'],
+ ['📅','Histórico','Na aba <b>Histórico</b> o calendário mostra em verde os dias que você treinou. Esqueceu de marcar um dia? Toque nele e escolha o treino.'],
+ ['📏','Medidas','Na aba <b>Medidas</b> coloque nome, idade, altura e peso. Toque em <b>Guardar peso de hoje</b> para acompanhar seu peso.'],
+ ['✏️','Editar','Na aba <b>Editar</b> você corrige o nome dos exercícios, as séries, as repetições e escolhe o treino de cada dia.'],
+ ['🚪','Sair','O botão <b>Sair</b>, lá em cima, volta para a tela de escolher a pessoa. Se você não sair, o app abre direto no seu treino.']];
+ return`<h2>Como usar</h2><p class="sub">Um passo de cada vez 🙂</p><div style="margin-top:16px">${passos.map((p,i)=>`<div class="card passo"><div class="pnum">${p[0]}</div><div><b>${i+1}. ${p[1]}</b><p>${p[2]}</p></div></div>`).join('')}</div>
+ <div class="card"><b>📱 Colocar o app na tela do celular</b><p style="margin-top:8px"><b>Android (Chrome):</b> toque nos 3 pontinhos ⋮ no canto de cima e depois em <b>Adicionar à tela inicial</b>.</p><p style="margin-top:8px"><b>iPhone (Safari):</b> toque no botão de compartilhar (quadrado com uma setinha) e depois em <b>Adicionar à Tela de Início</b>.</p></div>
+ <div class="card"><b>💾 Onde ficam os dados?</b><p style="margin-top:8px">Tudo fica salvo neste celular, dentro do navegador. Se apagar os dados do navegador ou trocar de celular, os registros não vão junto.</p></div>`;
+}
+
+/* ---------- RENDER ---------- */
+function irTab(t){ui.tab=t;ui.diaSel=null;render();scrollTo(0,0)}
+function render(){
+ ui.dia=hojeK();
+ const app=document.getElementById('app');
+ if(!ui.cur){app.innerHTML=vLogin();return}
+ const u=U(),views={hoje:vHoje,hist:vHist,medidas:vMedidas,editar:vEditar,ajuda:vAjuda};
+ const tabs=[['hoje','🏋️','Treino'],['hist','📅','Histórico'],['medidas','📏','Medidas'],['editar','✏️','Editar'],['ajuda','❓','Ajuda']];
+ app.innerHTML=`<div class="wrap"><header><div><small>Olá,</small><b>${avatar(ui.cur)} ${esc(u.perfil.nome)}</b></div><button class="sair" onclick="sair()">Sair</button></header><main>${views[ui.tab]()}</main></div><nav><div class="nv">${tabs.map(t=>`<button class="${ui.tab===t[0]?'on':''}" onclick="irTab('${t[0]}')"><span class="ic">${t[1]}</span>${t[2]}</button>`).join('')}</div></nav>`;
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ui.dia!==hojeK()){ui.progSel=null;ui.diaSel=null;render()}});
+render();
+</script>
+</body>
+</html>
